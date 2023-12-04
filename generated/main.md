@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=0.0.2"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=0.0.3"
 
   # also any inputs for the module (see below)
 }
@@ -49,10 +49,7 @@ No resources.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_client_name"></a> [client\_name](#input\_client\_name) | Client name/account used in naming. | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Project environment. | `string` | n/a | yes |
-| <a name="input_location"></a> [location](#input\_location) | Azure location for Function App and related resources. | `string` | n/a | yes |
-| <a name="input_location_short"></a> [location\_short](#input\_location\_short) | Short string for Azure location. | `string` | n/a | yes |
 | <a name="input_logs_destinations_ids"></a> [logs\_destinations\_ids](#input\_logs\_destinations\_ids) | List of destination resources IDs for logs diagnostic destination.<br>Can be `Storage Account`, `Log Analytics Workspace` and `Event Hub`. No more than one of each can be set.<br>If you want to use Azure EventHub as destination, you must provide a formatted string with both the EventHub Namespace authorization send ID and the EventHub name (name of the queue to use in the Namespace) separated by the <code>&#124;</code> character. | `list(string)` | n/a | yes |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource group name. | `string` | n/a | yes |
 | <a name="input_stack"></a> [stack](#input\_stack) | Project stack name. | `string` | n/a | yes |
@@ -80,6 +77,7 @@ No resources.
 | <a name="input_builtin_logging_enabled"></a> [builtin\_logging\_enabled](#input\_builtin\_logging\_enabled) | Whether built-in logging is enabled. | `bool` | `true` | no |
 | <a name="input_client_certificate_enabled"></a> [client\_certificate\_enabled](#input\_client\_certificate\_enabled) | Whether the Function App uses client certificates. | `bool` | `null` | no |
 | <a name="input_client_certificate_mode"></a> [client\_certificate\_mode](#input\_client\_certificate\_mode) | The mode of the Function App's client certificates requirement for incoming requests. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. | `string` | `null` | no |
+| <a name="input_client_name"></a> [client\_name](#input\_client\_name) | Client name/account used in naming. | `string` | `"mdir"` | no |
 | <a name="input_default_tags_enabled"></a> [default\_tags\_enabled](#input\_default\_tags\_enabled) | Option to enable or disable default tags. | `bool` | `true` | no |
 | <a name="input_extra_tags"></a> [extra\_tags](#input\_extra\_tags) | Extra tags to add. | `map(string)` | `{}` | no |
 | <a name="input_function_app_application_settings"></a> [function\_app\_application\_settings](#input\_function\_app\_application\_settings) | Function App application settings. | `map(string)` | `{}` | no |
@@ -95,6 +93,8 @@ No resources.
 | <a name="input_identity_ids"></a> [identity\_ids](#input\_identity\_ids) | User Assigned Identities IDs to add to Function App. Mandatory if type is UserAssigned. | `list(string)` | `null` | no |
 | <a name="input_identity_type"></a> [identity\_type](#input\_identity\_type) | Add an Identity (MSI) to the function app. Possible values are SystemAssigned or UserAssigned. | `string` | `"SystemAssigned"` | no |
 | <a name="input_ip_restriction_headers"></a> [ip\_restriction\_headers](#input\_ip\_restriction\_headers) | IPs restriction headers for Function. See documentation https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/function_app#headers | `map(list(string))` | `null` | no |
+| <a name="input_location"></a> [location](#input\_location) | Azure location for Function App and related resources. | `string` | `"norwayeast"` | no |
+| <a name="input_location_short"></a> [location\_short](#input\_location\_short) | Short string for Azure location. | `string` | `"ne1"` | no |
 | <a name="input_maximum_elastic_worker_count"></a> [maximum\_elastic\_worker\_count](#input\_maximum\_elastic\_worker\_count) | Maximum number of workers to use in an Elastic SKU Plan. Cannot be set unless using an Elastic SKU. | `number` | `null` | no |
 | <a name="input_name_prefix"></a> [name\_prefix](#input\_name\_prefix) | Optional prefix for the generated name. | `string` | `""` | no |
 | <a name="input_name_suffix"></a> [name\_suffix](#input\_name\_suffix) | Optional suffix for the generated name. | `string` | `""` | no |
@@ -166,6 +166,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 0.0.3 (2023-12-04)
+* PR [#4](https://github.com/miljodir/terraform-azurerm-function-app/pull/4) - Add more default vars
+
+```
+Set some default values in root module
+```
+
 ## 0.0.2 (2023-12-04)
 * PR [#3](https://github.com/miljodir/terraform-azurerm-function-app/pull/3) - Tweak
 
