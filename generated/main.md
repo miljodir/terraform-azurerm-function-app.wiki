@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=0.0.1"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=0.0.2"
 
   # also any inputs for the module (see below)
 }
@@ -121,7 +121,7 @@ No resources.
 | <a name="input_storage_account_kind"></a> [storage\_account\_kind](#input\_storage\_account\_kind) | Storage Account Kind. | `string` | `"StorageV2"` | no |
 | <a name="input_storage_account_min_tls_version"></a> [storage\_account\_min\_tls\_version](#input\_storage\_account\_min\_tls\_version) | Storage Account minimal TLS version. | `string` | `"TLS1_2"` | no |
 | <a name="input_storage_account_name_prefix"></a> [storage\_account\_name\_prefix](#input\_storage\_account\_name\_prefix) | Storage Account name prefix. | `string` | `""` | no |
-| <a name="input_storage_account_network_bypass"></a> [storage\_account\_network\_bypass](#input\_storage\_account\_network\_bypass) | Whether traffic is bypassed for Logging/Metrics/AzureServices. Valid options are any combination of `Logging`, `Metrics`, `AzureServices`, or `None`. | `list(string)` | <pre>[<br>  "Logging",<br>  "Metrics",<br>  "AzureServices"<br>]</pre> | no |
+| <a name="input_storage_account_network_bypass"></a> [storage\_account\_network\_bypass](#input\_storage\_account\_network\_bypass) | Whether traffic is bypassed for Logging/Metrics/AzureServices. Valid options are any combination of `Logging`, `Metrics`, `AzureServices`, or `None`. | `list(string)` | <pre>[<br>  "None"<br>]</pre> | no |
 | <a name="input_storage_account_network_rules_enabled"></a> [storage\_account\_network\_rules\_enabled](#input\_storage\_account\_network\_rules\_enabled) | Whether to enable Storage Account network default rules for functions. | `bool` | `true` | no |
 | <a name="input_storage_subnet_id"></a> [storage\_subnet\_id](#input\_storage\_subnet\_id) | ID of the subnet to associate with the Storage Account. | `string` | `null` | no |
 | <a name="input_storage_uses_managed_identity"></a> [storage\_uses\_managed\_identity](#input\_storage\_uses\_managed\_identity) | Whether the Function App use Managed Identity to access the Storage Account. **Caution** This disable the storage keys on the Storage Account if created within the module. | `bool` | `false` | no |
@@ -166,10 +166,17 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 0.0.2 (2023-12-04)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-function-app/pull/3) - Tweak
+
+```
+Fix dns provider inputs
+Add default vars
+```
+
 ## 0.0.1 (2023-12-04)
 * PR [#2](https://github.com/miljodir/terraform-azurerm-function-app/pull/2) - Trigger initial tagging wf
 
 ```
 Dummy commit to trigger initial tag of module for further testing.
 ```
-
