@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.3.1"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.3.2"
 
   # also any inputs for the module (see below)
 }
@@ -89,6 +89,7 @@ No resources.
 | <a name="input_function_app_site_config"></a> [function\_app\_site\_config](#input\_function\_app\_site\_config) | Site config for Function App. See documentation https://www.terraform.io/docs/providers/azurerm/r/app_service.html#site_config. IP restriction attribute is not managed in this block. | `any` | `{}` | no |
 | <a name="input_function_app_sticky_settings"></a> [function\_app\_sticky\_settings](#input\_function\_app\_sticky\_settings) | Lists of connection strings and app settings to prevent from swapping between slots. | <pre>object({<br>    app_setting_names       = optional(list(string))<br>    connection_string_names = optional(list(string))<br>  })</pre> | `null` | no |
 | <a name="input_function_app_version"></a> [function\_app\_version](#input\_function\_app\_version) | Version of the function app runtime to use. | `number` | `4` | no |
+| <a name="input_function_app_vnet_image_pull_enabled"></a> [function\_app\_vnet\_image\_pull\_enabled](#input\_function\_app\_vnet\_image\_pull\_enabled) | Whether the Function App can pull images from the container registry over the VNet. | `bool` | `false` | no |
 | <a name="input_function_app_vnet_integration_subnet_id"></a> [function\_app\_vnet\_integration\_subnet\_id](#input\_function\_app\_vnet\_integration\_subnet\_id) | ID of the subnet to associate with the Function App (Virtual Network integration). | `string` | `null` | no |
 | <a name="input_https_only"></a> [https\_only](#input\_https\_only) | Whether HTTPS traffic only is enabled. | `bool` | `true` | no |
 | <a name="input_identity_ids"></a> [identity\_ids](#input\_identity\_ids) | User Assigned Identities IDs to add to Function App. Mandatory if type is UserAssigned. | `list(string)` | `null` | no |
@@ -174,6 +175,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.2 (2025-01-28)
+* PR [#14](https://github.com/miljodir/terraform-azurerm-function-app/pull/14) - Support vnet settings for ASE function apps
+
+```
+This attribute seems to be required set to true for function apps in app service environments
+```
+
 ## 1.3.1 (2025-01-15)
 * PR [#12](https://github.com/miljodir/terraform-azurerm-function-app/pull/12) - ignore changes to private_dns_zone_group
 
