@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.3.2"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.4.0"
 
   # also any inputs for the module (see below)
 }
@@ -25,7 +25,7 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5 |
 | <a name="requirement_azurecaf"></a> [azurecaf](#requirement\_azurecaf) | ~> 1.2, >= 1.2.22 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 3.0, < 5.0 |
 
@@ -38,6 +38,7 @@ No providers.
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_linux_function"></a> [linux\_function](#module\_linux\_function) | ./modules/linux-function | n/a |
+| <a name="module_network_vars"></a> [network\_vars](#module\_network\_vars) | git@github.com:miljodir/cp-shared.git//modules/public_nw_ips | public_nw_ips/v1 |
 | <a name="module_service_plan"></a> [service\_plan](#module\_service\_plan) | miljodir/app-service-plan/azurerm | ~> 1.0 |
 | <a name="module_windows_function"></a> [windows\_function](#module\_windows\_function) | ./modules/windows-function | n/a |
 
@@ -175,6 +176,14 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.0 (2025-01-28)
+* PR [#13](https://github.com/miljodir/terraform-azurerm-function-app/pull/13) - Ensure resources prefixed "d-" get automatic openings
+
+```
+This will require whoever is running terraform init to also have access to the repository containing the IPs which are to be whitelisted.
+The idea is that resources prefixed "d-" get some automatic firewall openings from certain public IPs.
+```
+
 ## 1.3.2 (2025-01-28)
 * PR [#14](https://github.com/miljodir/terraform-azurerm-function-app/pull/14) - Support vnet settings for ASE function apps
 
