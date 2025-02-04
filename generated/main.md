@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.4.0"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.5.0"
 
   # also any inputs for the module (see below)
 }
@@ -176,6 +176,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.5.0 (2025-02-04)
+* PR [#16](https://github.com/miljodir/terraform-azurerm-function-app/pull/16) - removes dns record from module
+
+```
+removes dns record from module
+```
+
 ## 1.4.0 (2025-01-28)
 * PR [#13](https://github.com/miljodir/terraform-azurerm-function-app/pull/13) - Ensure resources prefixed "d-" get automatic openings
 
