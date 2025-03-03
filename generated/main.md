@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.5.0"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.5.2"
 
   # also any inputs for the module (see below)
 }
@@ -176,6 +176,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.5.2 (2025-03-03)
+* PR [#18](https://github.com/miljodir/terraform-azurerm-function-app/pull/18) - Minimum TLS 1.3 outside prod
+
+```
+- **TLS: use 1.3 in test envs**
+```
+
 ## 1.5.0 (2025-02-04)
 * PR [#16](https://github.com/miljodir/terraform-azurerm-function-app/pull/16) - removes dns record from module
 
