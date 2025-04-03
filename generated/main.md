@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.5.2"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.5.3"
 
   # also any inputs for the module (see below)
 }
@@ -176,6 +176,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.5.3 (2025-04-03)
+* PR [#19](https://github.com/miljodir/terraform-azurerm-function-app/pull/19) - TLS1.3 regardless of environment
+
+```
+- **Use tls 1.3 minimum regardless of environment**
+```
+
 ## 1.5.2 (2025-03-03)
 * PR [#18](https://github.com/miljodir/terraform-azurerm-function-app/pull/18) - Minimum TLS 1.3 outside prod
 
