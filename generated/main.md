@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.7.0"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.7.1"
 
   # also any inputs for the module (see below)
 }
@@ -55,15 +55,15 @@ No resources.
 | <a name="input_app_service_environment_id"></a> [app\_service\_environment\_id](#input\_app\_service\_environment\_id) | ID of the App Service Environment to create this Service Plan in. Requires an Isolated SKU. Use one of I1, I2, I3 for azurerm\_app\_service\_environment, or I1v2, I2v2, I3v2 for azurerm\_app\_service\_environment\_v3. | `string` | `null` | no |
 | <a name="input_application_insights_custom_name"></a> [application\_insights\_custom\_name](#input\_application\_insights\_custom\_name) | Custom name for application insights deployed with function app. | `string` | `""` | no |
 | <a name="input_application_insights_daily_data_cap"></a> [application\_insights\_daily\_data\_cap](#input\_application\_insights\_daily\_data\_cap) | Daily data volume cap (in GB) for Application Insights. | `number` | `null` | no |
-| <a name="input_application_insights_daily_data_cap_notifications_disabled"></a> [application\_insights\_daily\_data\_cap\_notifications\_disabled](#input\_application\_insights\_daily\_data\_cap\_notifications\_disabled) | Whether disable email notifications when data volume cap is met. | `bool` | `null` | no |
+| <a name="input_application_insights_daily_data_cap_notifications_enabled"></a> [application\_insights\_daily\_data\_cap\_notifications\_enabled](#input\_application\_insights\_daily\_data\_cap\_notifications\_enabled) | Whether email notifications are enabled when the data volume cap is met. | `bool` | `null` | no |
 | <a name="input_application_insights_enabled"></a> [application\_insights\_enabled](#input\_application\_insights\_enabled) | Whether Application Insights should be deployed. | `bool` | `true` | no |
 | <a name="input_application_insights_extra_tags"></a> [application\_insights\_extra\_tags](#input\_application\_insights\_extra\_tags) | Extra tags to add to Application Insights. | `map(string)` | `{}` | no |
 | <a name="input_application_insights_force_customer_storage_for_profiler"></a> [application\_insights\_force\_customer\_storage\_for\_profiler](#input\_application\_insights\_force\_customer\_storage\_for\_profiler) | Whether to enforce users to create their own Storage Account for profiling in Application Insights. | `bool` | `false` | no |
 | <a name="input_application_insights_id"></a> [application\_insights\_id](#input\_application\_insights\_id) | ID of the existing Application Insights to use instead of deploying a new one. | `string` | `null` | no |
 | <a name="input_application_insights_internet_ingestion_enabled"></a> [application\_insights\_internet\_ingestion\_enabled](#input\_application\_insights\_internet\_ingestion\_enabled) | Whether ingestion support from Application Insights component over the Public Internet is enabled. | `bool` | `true` | no |
 | <a name="input_application_insights_internet_query_enabled"></a> [application\_insights\_internet\_query\_enabled](#input\_application\_insights\_internet\_query\_enabled) | Whether querying support from Application Insights component over the Public Internet is enabled. | `bool` | `true` | no |
-| <a name="input_application_insights_ip_masking_disabled"></a> [application\_insights\_ip\_masking\_disabled](#input\_application\_insights\_ip\_masking\_disabled) | Whether IP masking in logs is disabled. | `bool` | `false` | no |
-| <a name="input_application_insights_local_authentication_disabled"></a> [application\_insights\_local\_authentication\_disabled](#input\_application\_insights\_local\_authentication\_disabled) | Whether Non-Azure AD based authentication is disabled. | `bool` | `false` | no |
+| <a name="input_application_insights_ip_masking_enabled"></a> [application\_insights\_ip\_masking\_enabled](#input\_application\_insights\_ip\_masking\_enabled) | Whether IP masking in logs is enabled. | `bool` | `true` | no |
+| <a name="input_application_insights_local_authentication_enabled"></a> [application\_insights\_local\_authentication\_enabled](#input\_application\_insights\_local\_authentication\_enabled) | Whether non-Azure AD based authentication is enabled. | `bool` | `true` | no |
 | <a name="input_application_insights_log_analytics_workspace_id"></a> [application\_insights\_log\_analytics\_workspace\_id](#input\_application\_insights\_log\_analytics\_workspace\_id) | ID of the Log Analytics Workspace to be used with Application Insights. | `string` | `null` | no |
 | <a name="input_application_insights_name_prefix"></a> [application\_insights\_name\_prefix](#input\_application\_insights\_name\_prefix) | Application Insights name prefix. | `string` | `""` | no |
 | <a name="input_application_insights_retention"></a> [application\_insights\_retention](#input\_application\_insights\_retention) | Retention period (in days) for logs. | `number` | `90` | no |
@@ -176,6 +176,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.1 (2026-07-30)
+* PR [#23](https://github.com/miljodir/terraform-azurerm-function-app/pull/23) - Fix breaking changes for app insights resource
+
+```
+Fix breaking changes for app insights resource in azurerm 5.x
+```
+
 ## 1.7.0 (2026-07-29)
 * PR [#22](https://github.com/miljodir/terraform-azurerm-function-app/pull/22) - Multi-repo update: support azurerm 5.0
 
