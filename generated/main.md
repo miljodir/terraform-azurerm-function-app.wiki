@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.7.1"
+  source = "git@github.com:miljodir/terraform-azurerm-function-app?ref=1.8.0"
 
   # also any inputs for the module (see below)
 }
@@ -81,9 +81,11 @@ No resources.
 | <a name="input_extra_tags"></a> [extra\_tags](#input\_extra\_tags) | Extra tags to add. | `map(string)` | `{}` | no |
 | <a name="input_function_app_application_settings"></a> [function\_app\_application\_settings](#input\_function\_app\_application\_settings) | Function App application settings. | `map(string)` | `{}` | no |
 | <a name="input_function_app_application_settings_drift_ignore"></a> [function\_app\_application\_settings\_drift\_ignore](#input\_function\_app\_application\_settings\_drift\_ignore) | Ignore drift from settings manually set. | `bool` | `true` | no |
+| <a name="input_function_app_auth_settings_v2"></a> [function\_app\_auth\_settings\_v2](#input\_function\_app\_auth\_settings\_v2) | Authentication Settings V2 for the Function App. Set `auth_enabled` to `true` to configure authentication. | `any` | `{}` | no |
 | <a name="input_function_app_custom_name"></a> [function\_app\_custom\_name](#input\_function\_app\_custom\_name) | Custom name for function app. | `string` | `""` | no |
 | <a name="input_function_app_extra_tags"></a> [function\_app\_extra\_tags](#input\_function\_app\_extra\_tags) | Extra tags to add to Function App. | `map(string)` | `{}` | no |
 | <a name="input_function_app_key_vault_id"></a> [function\_app\_key\_vault\_id](#input\_function\_app\_key\_vault\_id) | ID of the existing key vault to grant read access to the web app identity. | `string` | `null` | no |
+| <a name="input_function_app_key_vault_reference_identity_id"></a> [function\_app\_key\_vault\_reference\_identity\_id](#input\_function\_app\_key\_vault\_reference\_identity\_id) | ID of the user-assigned identity used to resolve Key Vault references. The identity must also be assigned to the Function App. | `string` | `null` | no |
 | <a name="input_function_app_name_prefix"></a> [function\_app\_name\_prefix](#input\_function\_app\_name\_prefix) | Function App name prefix. | `string` | `""` | no |
 | <a name="input_function_app_pe_subnet_id"></a> [function\_app\_pe\_subnet\_id](#input\_function\_app\_pe\_subnet\_id) | value of the subnet to associate the private endpoint with the Function App (Incoming traffic) | `string` | `null` | no |
 | <a name="input_function_app_public_network_access_enabled"></a> [function\_app\_public\_network\_access\_enabled](#input\_function\_app\_public\_network\_access\_enabled) | Whether the Function App is accessible from the public internet. | `bool` | `false` | no |
@@ -176,6 +178,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.8.0 (2026-08-18)
+* PR [#26](https://github.com/miljodir/terraform-azurerm-function-app/pull/26) - feat: integrate upstream Function App authentication
+
+```
+Add opt-in Authentication Settings V2 and user-assigned Key Vault reference identity support for Linux and Windows Function Apps.
+```
+
 ## 1.7.1 (2026-07-30)
 * PR [#23](https://github.com/miljodir/terraform-azurerm-function-app/pull/23) - Fix breaking changes for app insights resource
 
